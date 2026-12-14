@@ -63,7 +63,7 @@ const BillSchema = new mongoose.Schema(
       urduSummary: { type: String, default: "" },
     },
 
-    modelVersion: { type: String, default: "gemini-2.0-flash" },
+    modelVersion: { type: String, default: "gemini-3.5-flash-lite" },
 
     // User accuracy feedback loop
     feedback: {

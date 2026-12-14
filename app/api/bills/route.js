@@ -222,7 +222,7 @@ export async function POST(req) {
       extractionNotes: extracted.extractionNotes,
       slabInfo,
       aiAdvice,
-      modelVersion: process.env.AI_MODEL || "gemini-2.0-flash",
+      modelVersion: process.env.AI_MODEL || "gemini-3.5-flash-lite",
     });
 
     // Step 7: Present
