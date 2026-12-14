@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import SlabGauge from "@/components/SlabGauge";
 import { ErrorBanner, LoadingState } from "@/components/StatusBanner";
 import { compressImageFile } from "@/lib/imageCompression";
-import { Camera, FileText, Loader2, Sparkles } from "lucide-react";
+import {
+  calculateMidMonthProjection,
+  calculateSlabInfo,
+  normalizeProvider,
+} from "@/lib/tariff";
+import { Camera, FileText, Gauge, Loader2, Sparkles } from "lucide-react";
 
 export default function AnalyzeBillPage() {
   const router = useRouter();
@@ -19,6 +25,12 @@ export default function AnalyzeBillPage() {
   const [manualUnits, setManualUnits] = useState("");
   const [manualAmount, setManualAmount] = useState("");
   const [billingMonth, setBillingMonth] = useState("");
+
+  // Mid-month calculator inputs
+  const [previousReading, setPreviousReading] = useState("");
+  const [currentReading, setCurrentReading] = useState("");
+  const [daysElapsed, setDaysElapsed] = useState("15");
+
   const [loadingPage, setLoadingPage] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -48,6 +60,34 @@ export default function AnalyzeBillPage() {
     }
     init();
   }, [router]);
+
+  const selectedMeter = useMemo(
+    () => meters.find((m) => m._id === meterId) || null,
+    [meters, meterId]
+  );
+
+  const midMonthPreview = useMemo(() => {
+    if (inputMode !== "meter_reading") return null;
+    if (previousReading === "" || currentReading === "") return null;
+    const prev = Number(previousReading);
+    const curr = Number(currentReading);
+    const days = Number(daysElapsed) || 15;
+    if (!Number.isFinite(prev) || !Number.isFinite(curr) || curr <= prev || days < 1) {
+      return null;
+    }
+    const projection = calculateMidMonthProjection({
+      previousReading: prev,
+      currentReading: curr,
+      daysElapsed: days,
+    });
+    const slabInfo = calculateSlabInfo(
+      projection.projectedMonthlyUnits,
+      selectedMeter?.meterType || "residential",
+      null,
+      selectedMeter?.provider || "LESCO"
+    );
+    return { projection, slabInfo };
+  }, [inputMode, previousReading, currentReading, daysElapsed, selectedMeter]);
 
   async function handleFileChange(e) {
     setError("");
@@ -84,6 +124,16 @@ export default function AnalyzeBillPage() {
             ? Number(manualAmount)
             : undefined,
         billingMonth: billingMonth || undefined,
+        previousReading:
+          inputMode === "meter_reading" && previousReading !== ""
+            ? Number(previousReading)
+            : undefined,
+        currentReading:
+          inputMode === "meter_reading" && currentReading !== ""
+            ? Number(currentReading)
+            : undefined,
+        daysElapsed:
+          inputMode === "meter_reading" ? Number(daysElapsed) || 15 : undefined,
       };
 
       const res = await fetch("/api/bills", {
@@ -115,8 +165,8 @@ export default function AnalyzeBillPage() {
           Analyze Electricity Bill
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Upload a clear photo of your bill or paste bill details. Our 2-step AI
-          pipeline extracts units, checks tariff slabs, and builds your saving
+          Upload a bill photo, paste bill text, or enter your mid-month meter
+          readings to project your tariff slab and get a personalized saving
           plan.
         </p>
 
@@ -155,14 +205,14 @@ export default function AnalyzeBillPage() {
               >
                 {meters.map((m) => (
                   <option key={m._id} value={m._id}>
-                    {m.label} ({m.meterType} · {m.provider})
+                    {m.label} ({m.meterType} · {normalizeProvider(m.provider)})
                   </option>
                 ))}
               </select>
             </div>
 
-            {/* Input Mode Tabs */}
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+            {/* 3 Input Mode Tabs */}
+            <div className="grid grid-cols-1 gap-1.5 rounded-xl bg-slate-100 p-1 sm:grid-cols-3">
               <button
                 type="button"
                 onClick={() => setInputMode("image")}
@@ -186,6 +236,18 @@ export default function AnalyzeBillPage() {
               >
                 <FileText className="h-4 w-4" />
                 Paste Text / Units
+              </button>
+              <button
+                type="button"
+                onClick={() => setInputMode("meter_reading")}
+                className={`flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
+                  inputMode === "meter_reading"
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <Gauge className="h-4 w-4" />
+                Meter Reading
               </button>
             </div>
 
@@ -216,7 +278,7 @@ export default function AnalyzeBillPage() {
                   </div>
                 )}
               </div>
-            ) : (
+            ) : inputMode === "text" ? (
               <div className="space-y-4">
                 <div>
                   <label
@@ -277,6 +339,110 @@ export default function AnalyzeBillPage() {
                   </div>
                 </div>
               </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-xs text-slate-600">
+                  Check your physical meter mid-month to project your 30-day
+                  consumption and spot a tariff slab jump before the bill
+                  arrives.
+                </p>
+
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <div>
+                    <label
+                      htmlFor="previousReading"
+                      className="block text-xs font-medium text-slate-600"
+                    >
+                      Previous Reading (kWh)
+                    </label>
+                    <input
+                      id="previousReading"
+                      type="number"
+                      min="0"
+                      step="0.1"
+                      value={previousReading}
+                      onChange={(e) => setPreviousReading(e.target.value)}
+                      placeholder="e.g. 1000"
+                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="currentReading"
+                      className="block text-xs font-medium text-slate-600"
+                    >
+                      Current Reading (kWh)
+                    </label>
+                    <input
+                      id="currentReading"
+                      type="number"
+                      min="0"
+                      step="0.1"
+                      value={currentReading}
+                      onChange={(e) => setCurrentReading(e.target.value)}
+                      placeholder="e.g. 1105"
+                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="daysElapsed"
+                      className="block text-xs font-medium text-slate-600"
+                    >
+                      Days Elapsed in Cycle
+                    </label>
+                    <input
+                      id="daysElapsed"
+                      type="number"
+                      min="1"
+                      max="31"
+                      value={daysElapsed}
+                      onChange={(e) => setDaysElapsed(e.target.value)}
+                      placeholder="15"
+                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                {midMonthPreview && (
+                  <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+                    <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+                      <div>
+                        <p className="text-slate-500">Used So Far</p>
+                        <p className="text-sm font-bold text-slate-900">
+                          {midMonthPreview.projection.unitsUsedSoFar} kWh
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">Daily Average</p>
+                        <p className="text-sm font-bold text-slate-900">
+                          {midMonthPreview.projection.dailyAverage} kWh/day
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">30-Day Projection</p>
+                        <p className="text-sm font-bold text-emerald-700">
+                          {midMonthPreview.projection.projectedMonthlyUnits} kWh
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">Est. Bill</p>
+                        <p className="text-sm font-bold text-slate-900">
+                          Rs{" "}
+                          {midMonthPreview.slabInfo.estimatedMonthlyBill.toLocaleString()}
+                        </p>
+                      </div>
+                    </div>
+
+                    <SlabGauge
+                      unitsConsumed={
+                        midMonthPreview.projection.projectedMonthlyUnits
+                      }
+                      slabInfo={midMonthPreview.slabInfo}
+                    />
+                  </div>
+                )}
+              </div>
             )}
 
             <button
@@ -292,7 +458,9 @@ export default function AnalyzeBillPage() {
               ) : (
                 <>
                   <Sparkles className="h-4 w-4" />
-                  Analyze Bill &amp; Get Saving Plan
+                  {inputMode === "meter_reading"
+                    ? "Get Mid-Month AI Saving Plan"
+                    : "Analyze Bill & Get Saving Plan"}
                 </>
               )}
             </button>

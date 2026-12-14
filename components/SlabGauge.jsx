@@ -39,9 +39,14 @@ export default function SlabGauge({ unitsConsumed, slabInfo }) {
             <AlertTriangle className="h-5 w-5 text-amber-600" />
           )}
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Current Tariff Slab
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                Current Tariff Slab
+              </p>
+              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-700">
+                {slabInfo.provider || "LESCO"}
+              </span>
+            </div>
             <p className="text-sm font-semibold text-slate-900">
               {slabInfo.slabLabel} · Rs {slabInfo.ratePerUnit}/kWh
             </p>

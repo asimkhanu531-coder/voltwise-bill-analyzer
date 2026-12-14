@@ -24,7 +24,7 @@ const BillSchema = new mongoose.Schema(
     },
     inputMode: {
       type: String,
-      enum: ["image", "text"],
+      enum: ["image", "text", "meter_reading"],
       required: true,
     },
     imageThumbnail: { type: String, default: "" },
@@ -40,6 +40,7 @@ const BillSchema = new mongoose.Schema(
 
     // Deterministic tariff slab calculation
     slabInfo: {
+      provider: { type: String, default: "LESCO" },
       slabLabel: { type: String, required: true },
       ratePerUnit: { type: Number, required: true },
       riskLevel: {
@@ -52,6 +53,16 @@ const BillSchema = new mongoose.Schema(
       nextSlabJumpPercent: { type: Number, default: 0 },
       isProtectedCategory: { type: Boolean, default: false },
       monthOverMonthChangePct: { type: Number, default: null },
+      estimatedMonthlyBill: { type: Number, default: 0 },
+    },
+
+    midMonthReading: {
+      previousReading: { type: Number, default: null },
+      currentReading: { type: Number, default: null },
+      daysElapsed: { type: Number, default: null },
+      unitsUsedSoFar: { type: Number, default: null },
+      dailyAverage: { type: Number, default: null },
+      projectedMonthlyUnits: { type: Number, default: null },
     },
 
     // AI Advisor structured output

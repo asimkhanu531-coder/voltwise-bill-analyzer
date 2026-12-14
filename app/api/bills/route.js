@@ -6,7 +6,7 @@ import Meter from "@/models/Meter";
 import User from "@/models/User";
 import { getCurrentUser } from "@/lib/auth";
 import { AnalyzeBillInputSchema } from "@/lib/validators";
-import { calculateSlabInfo } from "@/lib/tariff";
+import { calculateSlabInfo, calculateMidMonthProjection } from "@/lib/tariff";
 import {
   extractBillFromImage,
   extractBillFromText,
@@ -99,6 +99,9 @@ export async function POST(req) {
       manualUnits,
       manualAmount,
       billingMonth,
+      previousReading,
+      currentReading,
+      daysElapsed,
     } = parsed.data;
 
     if (!mongoose.Types.ObjectId.isValid(meterId)) {
@@ -141,48 +144,80 @@ export async function POST(req) {
       .select("billingMonth unitsConsumed totalAmount")
       .lean();
 
-    // Step 4A: AI Extraction (Vision or Text)
+    // Step 4A & 4B: AI Extraction (or Mid-Month Projection) + Deterministic Slab Calculation
+    const previousUnits =
+      recentHistory.length > 0 ? recentHistory[0].unitsConsumed : null;
+
     let extracted;
-    if (inputMode === "image") {
-      extracted = await extractBillFromImage(imageDataUrl);
-    } else if (rawText && rawText.trim().length >= 5) {
-      extracted = await extractBillFromText(rawText);
-    } else {
-      // Structured manual fallback still runs through AI Step 2 for personalized plan
+    let slabInfo;
+    let midMonthReading = null;
+
+    if (inputMode === "meter_reading") {
+      midMonthReading = calculateMidMonthProjection({
+        previousReading,
+        currentReading,
+        daysElapsed,
+      });
+      slabInfo = calculateSlabInfo(
+        midMonthReading.projectedMonthlyUnits,
+        meter.meterType,
+        previousUnits,
+        meter.provider
+      );
+      const currentMonth = new Date().toISOString().slice(0, 7);
       extracted = {
-        unitsConsumed: manualUnits || 0,
-        totalAmount: manualAmount || 0,
+        unitsConsumed: midMonthReading.projectedMonthlyUnits,
+        totalAmount: slabInfo.estimatedMonthlyBill,
         billingMonth:
-          billingMonth || new Date().toISOString().slice(0, 7),
+          billingMonth && billingMonth.trim()
+            ? billingMonth.trim()
+            : `${currentMonth} (Mid-Month Projection)`,
         dueDate: "",
         fixedCharges: 0,
         taxesAndSurcharges: 0,
         tariffCategory:
           meter.meterType === "commercial" ? "Commercial" : "Residential",
         confidence: 1,
-        extractionNotes: "Entered manually by user.",
+        extractionNotes: `Mid-month projection: ${midMonthReading.unitsUsedSoFar} kWh used in ${midMonthReading.daysElapsed} days (${midMonthReading.dailyAverage} kWh/day). Projected 30-day total: ${midMonthReading.projectedMonthlyUnits} kWh.`,
       };
-    }
+    } else {
+      if (inputMode === "image") {
+        extracted = await extractBillFromImage(imageDataUrl);
+      } else if (rawText && rawText.trim().length >= 5) {
+        extracted = await extractBillFromText(rawText);
+      } else {
+        extracted = {
+          unitsConsumed: manualUnits || 0,
+          totalAmount: manualAmount || 0,
+          billingMonth:
+            billingMonth || new Date().toISOString().slice(0, 7),
+          dueDate: "",
+          fixedCharges: 0,
+          taxesAndSurcharges: 0,
+          tariffCategory:
+            meter.meterType === "commercial" ? "Commercial" : "Residential",
+          confidence: 1,
+          extractionNotes: "Entered manually by user.",
+        };
+      }
 
-    // Apply optional user overrides if provided alongside text
-    if (typeof manualUnits === "number" && manualUnits > 0 && inputMode === "text") {
-      extracted.unitsConsumed = manualUnits;
-    }
-    if (typeof manualAmount === "number" && manualAmount > 0 && inputMode === "text") {
-      extracted.totalAmount = manualAmount;
-    }
-    if (billingMonth && billingMonth.trim()) {
-      extracted.billingMonth = billingMonth.trim();
-    }
+      if (typeof manualUnits === "number" && manualUnits > 0 && inputMode === "text") {
+        extracted.unitsConsumed = manualUnits;
+      }
+      if (typeof manualAmount === "number" && manualAmount > 0 && inputMode === "text") {
+        extracted.totalAmount = manualAmount;
+      }
+      if (billingMonth && billingMonth.trim()) {
+        extracted.billingMonth = billingMonth.trim();
+      }
 
-    // Step 4B: Deterministic Tariff Slab Calculation
-    const previousUnits =
-      recentHistory.length > 0 ? recentHistory[0].unitsConsumed : null;
-    const slabInfo = calculateSlabInfo(
-      extracted.unitsConsumed,
-      meter.meterType,
-      previousUnits
-    );
+      slabInfo = calculateSlabInfo(
+        extracted.unitsConsumed,
+        meter.meterType,
+        previousUnits,
+        meter.provider
+      );
+    }
 
     // Step 4C & 5: AI Step 2 (History-aware Appliance & Slab Advisor) + Zod Verification
     const aiAdvice = await generateApplianceAdvice({
@@ -198,6 +233,7 @@ export async function POST(req) {
       history: recentHistory,
       preferredLanguage: user?.preferredLanguage || "en",
       monthlyUnitTarget: user?.monthlyUnitTarget || 200,
+      midMonthReading,
     });
 
     // Step 6: Store in MongoDB
@@ -221,6 +257,7 @@ export async function POST(req) {
       extractionConfidence: extracted.confidence,
       extractionNotes: extracted.extractionNotes,
       slabInfo,
+      ...(midMonthReading ? { midMonthReading } : {}),
       aiAdvice,
       modelVersion: process.env.AI_MODEL || "gemini-3.5-flash-lite",
     });

@@ -10,6 +10,7 @@ import {
   EmptyState,
 } from "@/components/StatusBanner";
 import { Plus, Trash2, Gauge } from "lucide-react";
+import { DISCO_PROVIDERS, normalizeProvider } from "@/lib/tariff";
 
 export default function MetersPage() {
   const router = useRouter();
@@ -22,7 +23,7 @@ export default function MetersPage() {
   // Create form
   const [label, setLabel] = useState("");
   const [meterType, setMeterType] = useState("residential");
-  const [provider, setProvider] = useState("LESCO / WAPDA");
+  const [provider, setProvider] = useState("LESCO");
   const [sanctionedLoadKw, setSanctionedLoadKw] = useState("2");
   const [appliancesText, setAppliancesText] = useState(
     "1.5 Ton Inverter AC, Refrigerator, Water Pump, Iron"
@@ -103,6 +104,26 @@ export default function MetersPage() {
     }
   }
 
+  async function handleProviderChange(meterId, newProvider) {
+    setError("");
+    setSuccess("");
+    try {
+      const res = await fetch(`/api/meters/${meterId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider: newProvider }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update provider");
+      setMeters((prev) =>
+        prev.map((m) => (m._id === meterId ? data.meter : m))
+      );
+      setSuccess(`Updated DISCO provider to ${newProvider}.`);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar userName={user?.name} />
@@ -158,14 +179,19 @@ export default function MetersPage() {
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-600">
-                Provider
+                DISCO / Provider
               </label>
-              <input
-                type="text"
+              <select
                 value={provider}
                 onChange={(e) => setProvider(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-              />
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              >
+                {DISCO_PROVIDERS.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-600">
@@ -236,9 +262,25 @@ export default function MetersPage() {
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-                    <p className="mt-1 text-xs capitalize text-slate-500">
-                      {m.meterType} · {m.provider} · {m.sanctionedLoadKw} kW
-                    </p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs capitalize text-slate-500">
+                        {m.meterType} · {m.sanctionedLoadKw} kW
+                      </p>
+                      <select
+                        aria-label={`Change DISCO provider for ${m.label}`}
+                        value={normalizeProvider(m.provider)}
+                        onChange={(e) =>
+                          handleProviderChange(m._id, e.target.value)
+                        }
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700"
+                      >
+                        {DISCO_PROVIDERS.map((d) => (
+                          <option key={d.id} value={d.id}>
+                            {d.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                     {m.appliances?.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {m.appliances.map((a, idx) => (

@@ -63,7 +63,8 @@ export async function PATCH(req, { params }) {
       updates.slabInfo = calculateSlabInfo(
         parsed.data.unitsConsumed,
         meter?.meterType || "residential",
-        null
+        null,
+        meter?.provider || "LESCO"
       );
     }
 

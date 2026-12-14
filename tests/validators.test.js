@@ -51,4 +51,24 @@ describe("validators", () => {
     });
     expect(res.success).toBe(true);
   });
+
+  it("validates meter_reading inputs and rejects currentReading <= previousReading", () => {
+    const valid = AnalyzeBillInputSchema.safeParse({
+      meterId: "65f000000000000000000001",
+      inputMode: "meter_reading",
+      previousReading: 1000,
+      currentReading: 1105,
+      daysElapsed: 15,
+    });
+    expect(valid.success).toBe(true);
+
+    const invalid = AnalyzeBillInputSchema.safeParse({
+      meterId: "65f000000000000000000001",
+      inputMode: "meter_reading",
+      previousReading: 1100,
+      currentReading: 1050,
+      daysElapsed: 15,
+    });
+    expect(invalid.success).toBe(false);
+  });
 });

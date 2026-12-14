@@ -263,6 +263,48 @@ export default function BillDetailPage() {
               slabInfo={bill.slabInfo}
             />
 
+            {/* Mid-Month Meter Projection Card */}
+            {bill.midMonthReading?.projectedMonthlyUnits !== null &&
+              bill.midMonthReading?.projectedMonthlyUnits !== undefined && (
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-sm font-bold text-emerald-950">
+                      Mid-Month Meter Projection
+                    </h2>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+                      Day {bill.midMonthReading.daysElapsed} of 30
+                    </span>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+                    <div className="rounded-xl bg-white p-3">
+                      <p className="text-slate-500">Meter Reading</p>
+                      <p className="mt-0.5 font-bold text-slate-900">
+                        {bill.midMonthReading.previousReading} →{" "}
+                        {bill.midMonthReading.currentReading}
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-white p-3">
+                      <p className="text-slate-500">Units Used So Far</p>
+                      <p className="mt-0.5 font-bold text-slate-900">
+                        {bill.midMonthReading.unitsUsedSoFar} kWh
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-white p-3">
+                      <p className="text-slate-500">Daily Burn Rate</p>
+                      <p className="mt-0.5 font-bold text-slate-900">
+                        {bill.midMonthReading.dailyAverage} kWh/day
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-white p-3">
+                      <p className="text-slate-500">Projected 30-Day Units</p>
+                      <p className="mt-0.5 font-bold text-emerald-700">
+                        {bill.midMonthReading.projectedMonthlyUnits} kWh
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
             {/* AI Advice */}
             {bill.aiAdvice && (
               <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
