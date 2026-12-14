@@ -10,12 +10,13 @@
 - [x] Automated unit tests (`tests/tariff.test.js`, `tests/validators.test.js`, `tests/rateLimit.test.js`)
 - [x] Stage 2, 3, 6, 8 & 10 documentation (`docs/proposal.md`, `docs/design.md`, `docs/ai-evaluation.md`, `docs/testing.md`, `docs/final-report.md`, `docs/presentation-slides.md`, `docs/demo-script-and-viva.md`)
 
-## Remaining Actions Requiring Your External Accounts & Real-World Evidence
-- [ ] Create a free **MongoDB Atlas** cluster (allow `0.0.0.0/0` in Network Access) and copy `MONGODB_URI`
-- [ ] Create a free **Google Gemini** API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
-- [ ] Create `.env.local` locally and run `node --env-file=.env.local scripts/seed.mjs` to seed `demo@voltwise.app` / `DemoPass123!`
-- [ ] Push this Git repository to **GitHub** and import into **Vercel** (set `MONGODB_URI`, `AUTH_SECRET`, `AI_API_KEY`, `AI_MODEL=gemini-2.0-flash`)
-- [ ] Test the live `.vercel.app` URL on both phone (360px) and laptop across 5+ real bill inputs
-- [ ] Collect genuine 5 user interviews & live user-testing notes and fill `[TODO]` placeholders in `docs/proposal.md` and `docs/final-report.md`
-- [ ] Update `README.md` with your live Vercel URL and export `docs/final-report.md` + `docs/presentation-slides.md` to PDF
-- [ ] Record the 3–5 minute demo video on the live Vercel URL following `docs/demo-script-and-viva.md`
+## Cloud Deployment & Verified Live Setup
+- [x] Created free **MongoDB Atlas** cluster (`Cluster0`, `0.0.0.0/0` Network Access Active)
+- [x] Created **Google Gemini** API key and verified live with `gemini-3.5-flash-lite`
+- [x] Pushed Git repository to **GitHub** (`https://github.com/asimkhanu531-coder/voltwise-bill-analyzer`) and deployed to **Vercel** (`https://voltwise-bill-analyzer.vercel.app`) with `MONGODB_URI`, `AUTH_SECRET`, `AI_API_KEY`, `AI_MODEL=gemini-3.5-flash-lite`
+- [x] Created & verified demo account (`demo@voltwise.app` / `DemoPass123!`) with live AI-analyzed bills, feedback, dashboard chart, and logout/login persistence on the live URL
+
+## Remaining Student Submission Actions
+- [ ] Test the live `.vercel.app` URL on a physical phone (360px) and mobile data, plus 3+ additional bill photos
+- [ ] Collect genuine 5 user interviews & live user-testing notes and fill `[Student Name]` / `[TODO]` placeholders in `docs/proposal.md`, `docs/final-report.md`, and `scripts/generate-pdfs.mjs` (then re-run `node scripts/generate-pdfs.mjs`)
+- [ ] Export/confirm final PDFs and record the 3–5 minute demo video on the live Vercel URL following `docs/demo-script-and-viva.md`

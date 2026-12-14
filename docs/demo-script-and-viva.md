@@ -51,7 +51,7 @@
 5. **Why did you choose this database / model / library?**
    - **Next.js App Router:** Single codebase for React UI and Node.js API routes, native Vercel deployment, zero CORS setup.
    - **MongoDB Atlas + Mongoose:** Flexible document structure for nested `slabInfo` and `aiAdvice.appliancePlan` arrays, cached via `global._mongoose` in `lib/db.js`.
-   - **Google Gemini (`gemini-2.0-flash`):** Supports multimodal Vision OCR + structured JSON output on a free tier, isolated in `lib/ai.js` so switching providers only touches one file.
+   - **Google Gemini (`gemini-3.5-flash-lite`):** Supports multimodal Vision OCR + structured JSON output on a free tier, isolated in `lib/ai.js` so switching providers only touches one file.
    - **Zod + `jose` + `bcryptjs`:** Type-safe runtime validation for both HTTP inputs and AI outputs, standard salted password hashing, and stateless HS256 JWT cookies compatible with Vercel serverless functions.
 
 6. **Change this small thing in your code and deploy it now.**

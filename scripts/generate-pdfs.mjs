@@ -273,7 +273,7 @@ function buildProposalHtml() {
 
     <h2>5. AI Component &amp; Depth Level (Target: Level 3 — Engineered)</h2>
     <p><strong>Technique:</strong> Multimodal Vision OCR + Deterministic Tariff Rule Engine + History-Aware Structured Recommendation.<br/>
-    <strong>Model/Provider:</strong> Google Gemini API (<code>gemini-2.0-flash</code>) isolated in <code>lib/ai.js</code>.<br/>
+    <strong>Model/Provider:</strong> Google Gemini API (<code>gemini-3.5-flash-lite</code>) isolated in <code>lib/ai.js</code>.<br/>
     <strong>Verification &amp; Accuracy:</strong> Both AI steps enforce JSON output validated with Zod (<code>AIExtractionOutputSchema</code>, <code>AIAdviceOutputSchema</code>), automatic 1-time retry on malformed JSON, low-confidence (&lt; 0.6) user warnings, a 20-case evaluation set, and in-app feedback tracking.</p>
 
     <h2>6. Scope (MoSCoW)</h2>
@@ -372,8 +372,8 @@ function buildFinalReportHtml() {
 
     <div class="meta-bar">
       <div><strong>Student Name &amp; ID:</strong> [Student Name — Edit Before Submission] ([ID])</div>
-      <div><strong>Live Vercel URL:</strong> [TODO: Add your .vercel.app URL]</div>
-      <div><strong>GitHub Repository:</strong> [TODO: Add your GitHub repository URL]</div>
+      <div><strong>Live Vercel URL:</strong> https://voltwise-bill-analyzer.vercel.app</div>
+      <div><strong>GitHub Repository:</strong> https://github.com/asimkhanu531-coder/voltwise-bill-analyzer</div>
       <div><strong>Demo Account:</strong> <code>demo@voltwise.app</code> / <code>DemoPass123!</code></div>
     </div>
 
@@ -420,7 +420,7 @@ function buildFinalReportHtml() {
     <div class="todo"><strong>[TODO — Live User Testing]:</strong> Record notes from 5 real target users testing your live Vercel URL and list UI/UX improvements made.</div>
 
     <h2>Chapter 7: Deployment</h2>
-    <p>Configured for Vercel Hobby Plan with MongoDB Atlas (Network Access <code>0.0.0.0/0</code>) and environment variables (<code>MONGODB_URI</code>, <code>AUTH_SECRET</code>, <code>AI_API_KEY</code>, <code>AI_MODEL=gemini-2.0-flash</code>). Seed script (<code>scripts/seed.mjs</code>) populates the demo account and 5 months of sample bills.</p>
+    <p>Configured for Vercel Hobby Plan with MongoDB Atlas (Network Access <code>0.0.0.0/0</code>) and environment variables (<code>MONGODB_URI</code>, <code>AUTH_SECRET</code>, <code>AI_API_KEY</code>, <code>AI_MODEL=gemini-3.5-flash-lite</code>). Seed script (<code>scripts/seed.mjs</code>) populates the demo account and sample bills.</p>
 
     <h2>Chapter 8: Conclusion &amp; Future Work</h2>
     <p><strong>Achievements:</strong> Complete full-stack AI utility analyzer with multi-meter tracking, deterministic slab alerts, EN/UR recommendations, and user feedback.<br/>
@@ -701,7 +701,7 @@ function buildSlidesHtml() {
             <ul>
               <li><strong>Hosting:</strong> Vercel Hobby Plan (automatic deploys from <code>main</code>)</li>
               <li><strong>Database:</strong> MongoDB Atlas Free Tier (<code>0.0.0.0/0</code> network access)</li>
-              <li><strong>AI:</strong> Google Gemini API (<code>gemini-2.0-flash</code>)</li>
+              <li><strong>AI:</strong> Google Gemini API (<code>gemini-3.5-flash-lite</code>)</li>
             </ul>
           </div>
           <div class="card">

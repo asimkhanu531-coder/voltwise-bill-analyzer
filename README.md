@@ -2,7 +2,8 @@
 
 > **For households and small shopkeepers who get shocked by sudden tariff slab jumps on their monthly electricity bills**, VoltWise is a mobile-friendly AI web app that extracts bill details from a photo, warns before crossing costly tariff slabs, and builds a personalized appliance-usage plan.
 
-- **Live Vercel URL:** `<add-your-vercel-url-here>`
+- **Live Vercel URL:** https://voltwise-bill-analyzer.vercel.app
+- **GitHub Repository:** https://github.com/asimkhanu531-coder/voltwise-bill-analyzer
 - **Tech Stack:** Next.js 15 (App Router), React, Tailwind CSS, Recharts, MongoDB Atlas (Mongoose), Zod, `bcryptjs`, `jose` (JWT), Google Gemini API (`@google/generative-ai`)
 
 ---
@@ -34,7 +35,7 @@
    - `MONGODB_URI` — MongoDB Atlas connection string
    - `AUTH_SECRET` — Random 32+ character string
    - `AI_API_KEY` — Google Gemini API key (free tier at [Google AI Studio](https://aistudio.google.com/apikey))
-   - `AI_MODEL` — `gemini-2.0-flash`
+   - `AI_MODEL` — `gemini-3.5-flash-lite`
 3. **Seed sample data (optional, recommended for demo):**
    ```bash
    node --env-file=.env.local scripts/seed.mjs

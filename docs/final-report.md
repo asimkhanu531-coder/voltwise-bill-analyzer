@@ -1,8 +1,8 @@
 # Final Project Report — VoltWise: AI Electricity Bill & Tariff Slab Analyzer
 
 **Student Name & ID:** `[TODO: Add your full name and student ID]`  
-**Live Vercel URL:** `[TODO: Add your deployed .vercel.app URL]`  
-**GitHub Repository:** `[TODO: Add your GitHub repo URL]`  
+**Live Vercel URL:** https://voltwise-bill-analyzer.vercel.app  
+**GitHub Repository:** https://github.com/asimkhanu531-coder/voltwise-bill-analyzer  
 **Test Account:** `demo@voltwise.app` / `DemoPass123!`
 
 ---
@@ -36,7 +36,7 @@ Households and small shopkeepers frequently receive unexpectedly high electricit
 
 ### 2.2 AI Techniques Used & Why
 VoltWise implements a **Level 3 (Engineered)** AI pipeline in `lib/ai.js` and `lib/tariff.js`:
-1. **Vision OCR & Structured Extraction (`extractBillFromImage` / `extractBillFromText`):** Uses Google Gemini (`gemini-2.0-flash`) with strict JSON-mode prompting (`BILL_EXTRACTION_PROMPT`) and Zod validation (`AIExtractionOutputSchema`).
+1. **Vision OCR & Structured Extraction (`extractBillFromImage` / `extractBillFromText`):** Uses Google Gemini (`gemini-3.5-flash-lite`) with strict JSON-mode prompting (`BILL_EXTRACTION_PROMPT`) and Zod validation (`AIExtractionOutputSchema`).
 2. **Deterministic Tariff Engine (`calculateSlabInfo`):** Computes exact slab bracket, rate per kWh, units remaining to the next slab, risk level (`low`, `medium`, `high`, `critical`), and month-over-month percentage change without relying on LLM arithmetic.
 3. **History-Aware Appliance Advisor (`generateApplianceAdvice`):** Injects the user's meter appliances, monthly unit target, preferred language (`en`/`ur`), and last 3 bills from MongoDB to produce structured savings actions (`AIAdviceOutputSchema`).
 
@@ -103,7 +103,7 @@ See [docs/ai-evaluation.md](./ai-evaluation.md) for v1 vs v2 prompt evaluation r
 
 - **Platform:** Vercel (Next.js App Router auto-detected).
 - **Database:** MongoDB Atlas Free Tier (Network Access set to `0.0.0.0/0` for Vercel serverless functions).
-- **Environment Variables:** `MONGODB_URI`, `AUTH_SECRET`, `AI_API_KEY`, `AI_MODEL=gemini-2.0-flash` configured in Vercel Project Settings (never committed to Git).
+- **Environment Variables:** `MONGODB_URI`, `AUTH_SECRET`, `AI_API_KEY`, `AI_MODEL=gemini-3.5-flash-lite` configured in Vercel Project Settings (never committed to Git).
 - **Monitoring & Quotas:** Built-in `/api/health` endpoint, per-user 20/day AI limit in `app/api/bills/route.js`, and quota progress bar on `/settings`.
 
 ---

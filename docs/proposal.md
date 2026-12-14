@@ -31,7 +31,7 @@ Every month, households and small shopkeepers receive paper electricity bills wi
 
 ## 6. AI Component (Level 3 — Engineered)
 - **Techniques:** Vision OCR + Structured Extraction (Call 1), Deterministic Tariff Rules (`lib/tariff.js`), History-Aware Personalized Recommendation (Call 2).
-- **Provider:** Google Gemini API (`gemini-2.0-flash`), isolated in `lib/ai.js`.
+- **Provider:** Google Gemini API (`gemini-3.5-flash-lite`), isolated in `lib/ai.js`.
 - **Verification:** Zod schema validation (`AIExtractionOutputSchema`, `AIAdviceOutputSchema`) with automatic 1-time retry and low-confidence (< 0.6) user warning.
 
 ## 7. MoSCoW Features
