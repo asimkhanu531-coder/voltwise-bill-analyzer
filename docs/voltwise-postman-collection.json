@@ -1,0 +1,316 @@
+{
+  "info": {
+    "name": "VoltWise — Electricity Bill Analyzer API",
+    "_postman_id": "a7f3c810-9e4d-4c8b-b1e2-202612140001",
+    "description": "End-to-end API test collection for VoltWise (Auth, Meters CRUD, Level 3 AI Bill Pipeline, Feedback, and Dashboard Stats).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "testEmail", "value": "demo@voltwise.app" },
+    { "key": "testPassword", "value": "DemoPass123!" },
+    { "key": "meterId", "value": "" },
+    { "key": "billId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('ok is true', function () { pm.expect(json.ok).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "2. Auth — Register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201 or 409', function () { pm.expect([201, 409]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Household\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "3. Auth — Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('User object returned', function () { pm.expect(json.user.email).to.eql(pm.collectionVariables.get('testEmail')); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "4. Auth — Current User & Quota",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('Quota object present', function () { pm.expect(json.quota).to.have.property('dailyLimit'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "5. Meters — List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('Meters array present', function () { pm.expect(json.meters).to.be.an('array'); });",
+              "if (json.meters.length > 0) { pm.collectionVariables.set('meterId', json.meters[0]._id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/meters"
+      }
+    },
+    {
+      "name": "6. Meters — Create",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('meterId', json.meter._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"label\": \"Upstairs Portion Meter\",\n  \"meterType\": \"residential\",\n  \"provider\": \"LESCO / WAPDA\",\n  \"sanctionedLoadKw\": 2,\n  \"appliances\": [\"1.5 Ton Inverter AC\", \"Refrigerator\", \"Iron\"]\n}"
+        },
+        "url": "{{baseUrl}}/api/meters"
+      }
+    },
+    {
+      "name": "7. Bills — Analyze Text (Valid 201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+              "const json = pm.response.json();",
+              "pm.test('Bill saved with slabInfo & aiAdvice', function () {",
+              "  pm.expect(json.bill).to.have.property('slabInfo');",
+              "  pm.expect(json.bill).to.have.property('aiAdvice');",
+              "});",
+              "pm.collectionVariables.set('billId', json.bill._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"meterId\": \"{{meterId}}\",\n  \"inputMode\": \"text\",\n  \"rawText\": \"LESCO Bill 2026-09: Units Consumed 196 kWh, Total Payable Rs 5840, Due Date 25 Sep 2026.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/bills"
+      }
+    },
+    {
+      "name": "8. Bills — Reject Non-Image Upload (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('Error message returned', function () { pm.expect(pm.response.json()).to.have.property('error'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"meterId\": \"{{meterId}}\",\n  \"inputMode\": \"image\",\n  \"imageDataUrl\": \"data:application/pdf;base64,JVBERi0xLjQK\"\n}"
+        },
+        "url": "{{baseUrl}}/api/bills"
+      }
+    },
+    {
+      "name": "9. Bills — Paginated History",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('Pagination metadata returned', function () {",
+              "  pm.expect(json.bills).to.be.an('array');",
+              "  pm.expect(json.pagination).to.have.property('totalPages');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bills?page=1&limit=5"
+      }
+    },
+    {
+      "name": "10. Bills — Get Single Bill",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Bill matches ID', function () { pm.expect(pm.response.json().bill._id).to.eql(pm.collectionVariables.get('billId')); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bills/{{billId}}"
+      }
+    },
+    {
+      "name": "11. Bills — Submit Accuracy Feedback",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Feedback stored', function () { pm.expect(pm.response.json().feedback.wasAccurate).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"wasAccurate\": true,\n  \"comment\": \"Units and slab match paper bill.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/bills/{{billId}}/feedback"
+      }
+    },
+    {
+      "name": "12. Dashboard — Stats & Chart Data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('chartData is array', function () { pm.expect(json.chartData).to.be.an('array'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/stats"
+      }
+    },
+    {
+      "name": "13. Auth — Logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('ok is true', function () { pm.expect(pm.response.json().ok).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    }
+  ]
+}
