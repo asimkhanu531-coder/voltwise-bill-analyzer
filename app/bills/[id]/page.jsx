@@ -127,14 +127,14 @@ export default function BillDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <Navbar userName={user?.name} />
 
-      <main className="mx-auto max-w-4xl px-4 py-8">
+      <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8">
         <div className="mb-4 flex items-center justify-between">
           <Link
             href="/history"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8d8d8d] transition hover:text-[#111111]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to History
@@ -144,14 +144,14 @@ export default function BillDetailPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setEditing((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e5e2] bg-white px-4 py-1.5 text-xs font-semibold text-[#111111] transition hover:bg-[#f1f0ee]"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 {editing ? "Cancel" : "Edit Values"}
               </button>
               <button
                 onClick={handleDelete}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-4 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Delete
@@ -173,8 +173,8 @@ export default function BillDetailPage() {
           <div className="mt-4 space-y-6">
             {/* Low confidence notice */}
             {bill.extractionConfidence < 0.6 && (
-              <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              <div className="flex items-start gap-2.5 rounded-[1.25rem] border border-[#fae5d3] bg-[#fdf4ee] p-4 text-sm text-[#97501f]">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#b15f2c]" />
                 <div>
                   <p className="font-semibold">
                     Low OCR Confidence ({Math.round(bill.extractionConfidence * 100)}%)
@@ -188,17 +188,17 @@ export default function BillDetailPage() {
             )}
 
             {/* Header Card */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="rounded-[2rem] border border-[#e6e5e2] bg-white p-6 sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
-                    {bill.meterId?.label || "Meter"} · {bill.tariffCategory}
+                  <p className="text-xs font-medium uppercase tracking-[0.05em] text-[#8d8d8d]">
+                    {bill.meterId?.label || "Meter"} &middot; {bill.tariffCategory}
                   </p>
-                  <h1 className="mt-1 text-2xl font-bold text-slate-900">
+                  <h1 className="mt-1 text-2xl font-semibold tracking-[-0.01em] text-[#111111] sm:text-3xl">
                     {bill.billingMonth}
                   </h1>
                   {bill.dueDate && (
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-[#8d8d8d]">
                       Due Date: {bill.dueDate}
                     </p>
                   )}
@@ -206,14 +206,14 @@ export default function BillDetailPage() {
 
                 <div className="flex gap-6 text-right">
                   <div>
-                    <p className="text-xs text-slate-500">Units</p>
-                    <p className="text-xl font-bold text-slate-900">
+                    <p className="text-xs text-[#8d8d8d]">Units</p>
+                    <p className="text-xl font-bold text-[#111111]">
                       {bill.unitsConsumed} kWh
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500">Total Bill</p>
-                    <p className="text-xl font-bold text-emerald-700">
+                    <p className="text-xs text-[#8d8d8d]">Total Bill</p>
+                    <p className="text-xl font-bold text-[#b15f2c]">
                       Rs {(bill.totalAmount || 0).toLocaleString()}
                     </p>
                   </div>
@@ -223,33 +223,33 @@ export default function BillDetailPage() {
               {editing && (
                 <form
                   onSubmit={handleSaveEdit}
-                  className="mt-5 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-4"
+                  className="mt-5 grid gap-3 border-t border-[#e6e5e2] pt-4 sm:grid-cols-4"
                 >
                   <input
                     type="text"
                     value={editMonth}
                     onChange={(e) => setEditMonth(e.target.value)}
                     placeholder="Month"
-                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2 text-sm"
                   />
                   <input
                     type="number"
                     value={editUnits}
                     onChange={(e) => setEditUnits(e.target.value)}
                     placeholder="Units"
-                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2 text-sm"
                   />
                   <input
                     type="number"
                     value={editAmount}
                     onChange={(e) => setEditAmount(e.target.value)}
                     placeholder="Amount"
-                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2 text-sm"
                   />
                   <button
                     type="submit"
                     disabled={savingEdit}
-                    className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+                    className="rounded-full bg-[#0a0a0a] px-4 py-2 text-sm font-medium text-white hover:bg-[#111111]/85"
                   >
                     {savingEdit ? "Saving..." : "Save Changes"}
                   </button>
@@ -266,38 +266,38 @@ export default function BillDetailPage() {
             {/* Mid-Month Meter Projection Card */}
             {bill.midMonthReading?.projectedMonthlyUnits !== null &&
               bill.midMonthReading?.projectedMonthlyUnits !== undefined && (
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
+                <div className="rounded-[1.5rem] bg-[#0a0a0a] p-6 text-white">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-sm font-bold text-emerald-950">
+                    <h2 className="text-sm font-semibold text-white">
                       Mid-Month Meter Projection
                     </h2>
-                    <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+                    <span className="rounded-full bg-white/10 px-3 py-0.5 text-xs font-medium text-[#cf8047]">
                       Day {bill.midMonthReading.daysElapsed} of 30
                     </span>
                   </div>
-                  <div className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
-                    <div className="rounded-xl bg-white p-3">
-                      <p className="text-slate-500">Meter Reading</p>
-                      <p className="mt-0.5 font-bold text-slate-900">
-                        {bill.midMonthReading.previousReading} →{" "}
+                  <div className="mt-4 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+                    <div className="rounded-[1rem] bg-white/10 p-3">
+                      <p className="text-white/55">Meter Reading</p>
+                      <p className="mt-1 font-semibold text-white">
+                        {bill.midMonthReading.previousReading} &rarr;{" "}
                         {bill.midMonthReading.currentReading}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-white p-3">
-                      <p className="text-slate-500">Units Used So Far</p>
-                      <p className="mt-0.5 font-bold text-slate-900">
+                    <div className="rounded-[1rem] bg-white/10 p-3">
+                      <p className="text-white/55">Units Used So Far</p>
+                      <p className="mt-1 font-semibold text-white">
                         {bill.midMonthReading.unitsUsedSoFar} kWh
                       </p>
                     </div>
-                    <div className="rounded-xl bg-white p-3">
-                      <p className="text-slate-500">Daily Burn Rate</p>
-                      <p className="mt-0.5 font-bold text-slate-900">
+                    <div className="rounded-[1rem] bg-white/10 p-3">
+                      <p className="text-white/55">Daily Burn Rate</p>
+                      <p className="mt-1 font-semibold text-white">
                         {bill.midMonthReading.dailyAverage} kWh/day
                       </p>
                     </div>
-                    <div className="rounded-xl bg-white p-3">
-                      <p className="text-slate-500">Projected 30-Day Units</p>
-                      <p className="mt-0.5 font-bold text-emerald-700">
+                    <div className="rounded-[1rem] bg-white/10 p-3">
+                      <p className="text-white/55">Projected 30-Day Units</p>
+                      <p className="mt-1 font-semibold text-[#cf8047]">
                         {bill.midMonthReading.projectedMonthlyUnits} kWh
                       </p>
                     </div>
@@ -307,12 +307,12 @@ export default function BillDetailPage() {
 
             {/* AI Advice */}
             {bill.aiAdvice && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+              <div className="space-y-5 rounded-[2rem] border border-[#e6e5e2] bg-white p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-lg font-semibold text-[#111111]">
                     Personalized Appliance Action Plan
                   </h2>
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                  <span className="rounded-full bg-[#0a0a0a] px-3.5 py-1 text-xs font-medium text-[#cf8047]">
                     Est. Savings: Rs{" "}
                     {(
                       bill.aiAdvice.estimatedMonthlySavings || 0
@@ -321,17 +321,17 @@ export default function BillDetailPage() {
                   </span>
                 </div>
 
-                <div className="rounded-xl bg-amber-50 p-4 text-sm text-amber-950">
+                <div className="rounded-[1rem] border border-[#fae5d3] bg-[#fdf4ee] p-4 text-sm text-[#97501f]">
                   <p className="font-semibold">Slab &amp; Usage Insight</p>
                   <p className="mt-1">{bill.aiAdvice.slabWarning}</p>
                 </div>
 
                 {bill.aiAdvice.unusualSpikeReasons?.length > 0 && (
                   <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.04em] text-[#8d8d8d]">
                       Likely Drivers
                     </h3>
-                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#111111]/80">
                       {bill.aiAdvice.unusualSpikeReasons.map((r, i) => (
                         <li key={i}>{r}</li>
                       ))}
@@ -340,28 +340,28 @@ export default function BillDetailPage() {
                 )}
 
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.04em] text-[#8d8d8d]">
                     Recommended Actions
                   </h3>
-                  <div className="mt-2 space-y-2.5">
+                  <div className="mt-2.5 space-y-2.5">
                     {bill.aiAdvice.appliancePlan.map((step, i) => (
                       <div
                         key={i}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5"
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-[1rem] border border-[#e6e5e2] bg-[#f1f0ee]/60 p-4"
                       >
                         <div className="max-w-xl">
-                          <p className="text-sm font-semibold text-slate-900">
+                          <p className="text-sm font-semibold text-[#111111]">
                             {step.appliance}
                           </p>
-                          <p className="mt-0.5 text-xs text-slate-600">
+                          <p className="mt-0.5 text-xs text-[#111111]/65">
                             {step.action}
                           </p>
                         </div>
                         <div className="text-right text-xs">
-                          <p className="font-bold text-emerald-700">
+                          <p className="font-bold text-[#b15f2c]">
                             -{step.estimatedUnitsSaved} kWh
                           </p>
-                          <p className="text-slate-500">
+                          <p className="text-[#8d8d8d]">
                             ~Rs {step.estimatedCostSaved.toLocaleString()}
                           </p>
                         </div>
@@ -373,9 +373,9 @@ export default function BillDetailPage() {
                 {bill.aiAdvice.urduSummary && (
                   <div
                     dir="auto"
-                    className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800"
+                    className="rounded-[1rem] border border-[#e6e5e2] bg-[#f1f0ee]/60 p-4 text-sm text-[#111111]"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#8d8d8d]">
                       Summary
                     </p>
                     <p className="mt-1 leading-relaxed">
@@ -387,11 +387,11 @@ export default function BillDetailPage() {
             )}
 
             {/* Accuracy Feedback */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
-              <h2 className="text-base font-semibold text-slate-900">
+            <div className="rounded-[1.5rem] border border-[#e6e5e2] bg-white p-6">
+              <h2 className="text-base font-semibold text-[#111111]">
                 Was this bill extraction &amp; advice accurate?
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-[#8d8d8d]">
                 Your feedback helps measure real-world AI accuracy.
               </p>
 
@@ -400,10 +400,10 @@ export default function BillDetailPage() {
                   type="button"
                   disabled={savingFeedback}
                   onClick={() => handleFeedback(true)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-medium ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition ${
                     bill.feedback?.wasAccurate === true
-                      ? "border-emerald-500 bg-emerald-50 text-emerald-800"
-                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                      ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
+                      : "border-[#e6e5e2] bg-white text-[#111111] hover:bg-[#f1f0ee]"
                   }`}
                 >
                   <ThumbsUp className="h-4 w-4" />
@@ -413,10 +413,10 @@ export default function BillDetailPage() {
                   type="button"
                   disabled={savingFeedback}
                   onClick={() => handleFeedback(false)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-medium ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition ${
                     bill.feedback?.wasAccurate === false
                       ? "border-rose-500 bg-rose-50 text-rose-800"
-                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                      : "border-[#e6e5e2] bg-white text-[#111111] hover:bg-[#f1f0ee]"
                   }`}
                 >
                   <ThumbsDown className="h-4 w-4" />
@@ -427,12 +427,12 @@ export default function BillDetailPage() {
                   value={feedbackComment}
                   onChange={(e) => setFeedbackComment(e.target.value)}
                   placeholder="Optional note (e.g. units were off by 5)"
-                  className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="flex-1 rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3.5 py-2 text-sm outline-none focus:bg-white"
                 />
               </div>
             </div>
 
-            <p className="text-center text-xs text-slate-500">
+            <p className="text-center text-xs text-[#8d8d8d]">
               Disclaimer: Tariff slab calculations and estimated appliance
               savings are indicative only. Always verify payable amounts and
               due dates against your official utility bill.

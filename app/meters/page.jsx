@@ -125,16 +125,20 @@ export default function MetersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <Navbar userName={user?.name} />
 
-      <main className="mx-auto max-w-5xl px-4 py-8">
-        <h1 className="text-2xl font-bold text-slate-900">
+      <main className="shell px-5 py-10 sm:px-8">
+        <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.05em] text-[#8d8d8d]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#b15f2c]" />
+          <span>Regional Tariffs</span>
+        </div>
+        <h1 className="mt-1 text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
           Meters &amp; Households
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Manage home or shop meters and their appliances so AI advice fits your
-          exact setup.
+        <p className="mt-1 text-sm text-[#8d8d8d]">
+          Manage home or shop meters, DISCO tariff regions, and appliances so AI
+          advice fits your exact setup.
         </p>
 
         <div className="mt-4 space-y-3">
@@ -145,14 +149,14 @@ export default function MetersPage() {
         {/* Add Meter Form */}
         <form
           onSubmit={handleCreate}
-          className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="mt-6 rounded-[2rem] border border-[#e6e5e2] bg-white p-6 shadow-sm sm:p-7"
         >
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-[#111111]">
             Add a New Meter
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="block text-xs font-medium text-slate-600">
+              <label className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]">
                 Label
               </label>
               <input
@@ -161,30 +165,30 @@ export default function MetersPage() {
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
                 placeholder="e.g. Upstairs Portion"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600">
+              <label className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]">
                 Type
               </label>
               <select
                 value={meterType}
                 onChange={(e) => setMeterType(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
               >
                 <option value="residential">Residential</option>
                 <option value="commercial">Commercial / Shop</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600">
+              <label className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]">
                 DISCO / Provider
               </label>
               <select
                 value={provider}
                 onChange={(e) => setProvider(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
               >
                 {DISCO_PROVIDERS.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -194,7 +198,7 @@ export default function MetersPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-600">
+              <label className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]">
                 Sanctioned Load (kW)
               </label>
               <input
@@ -203,29 +207,29 @@ export default function MetersPage() {
                 min="0.5"
                 value={sanctionedLoadKw}
                 onChange={(e) => setSanctionedLoadKw(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
               />
             </div>
           </div>
 
           <div className="mt-4">
-            <label className="block text-xs font-medium text-slate-600">
+            <label className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]">
               Key Appliances (comma-separated)
             </label>
             <input
               type="text"
               value={appliancesText}
               onChange={(e) => setAppliancesText(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
             />
           </div>
 
           <button
             type="submit"
             disabled={creating}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#0a0a0a] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#111111]/85 disabled:opacity-60"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 text-[#cf8047]" />
             {creating ? "Adding..." : "Add Meter"}
           </button>
         </form>
@@ -244,27 +248,27 @@ export default function MetersPage() {
               {meters.map((m) => (
                 <div
                   key={m._id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5"
+                  className="flex flex-col justify-between rounded-[1.5rem] border border-[#e6e5e2] bg-white p-5"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Gauge className="h-5 w-5 text-emerald-600" />
-                        <h3 className="font-semibold text-slate-900">
+                        <Gauge className="h-5 w-5 text-[#b15f2c]" />
+                        <h3 className="font-semibold text-[#111111]">
                           {m.label}
                         </h3>
                       </div>
                       <button
                         onClick={() => handleDelete(m._id)}
                         aria-label={`Delete ${m.label}`}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                        className="rounded-full p-1.5 text-[#8d8d8d] transition hover:bg-rose-50 hover:text-rose-600"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-xs capitalize text-slate-500">
-                        {m.meterType} · {m.sanctionedLoadKw} kW
+                      <p className="text-xs capitalize text-[#8d8d8d]">
+                        {m.meterType} &middot; {m.sanctionedLoadKw} kW
                       </p>
                       <select
                         aria-label={`Change DISCO provider for ${m.label}`}
@@ -272,7 +276,7 @@ export default function MetersPage() {
                         onChange={(e) =>
                           handleProviderChange(m._id, e.target.value)
                         }
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700"
+                        className="rounded-full border border-[#e6e5e2] bg-[#f1f0ee] px-3 py-1 text-xs font-medium text-[#111111]"
                       >
                         {DISCO_PROVIDERS.map((d) => (
                           <option key={d.id} value={d.id}>
@@ -286,7 +290,7 @@ export default function MetersPage() {
                         {m.appliances.map((a, idx) => (
                           <span
                             key={idx}
-                            className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700"
+                            className="rounded-full border border-[#e6e5e2] bg-[#f1f0ee]/60 px-3 py-0.5 text-xs text-[#111111]/80"
                           >
                             {a}
                           </span>

@@ -72,7 +72,12 @@ export default function AnalyzeBillPage() {
     const prev = Number(previousReading);
     const curr = Number(currentReading);
     const days = Number(daysElapsed) || 15;
-    if (!Number.isFinite(prev) || !Number.isFinite(curr) || curr <= prev || days < 1) {
+    if (
+      !Number.isFinite(prev) ||
+      !Number.isFinite(curr) ||
+      curr <= prev ||
+      days < 1
+    ) {
       return null;
     }
     const projection = calculateMidMonthProjection({
@@ -157,14 +162,18 @@ export default function AnalyzeBillPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <Navbar userName={user?.name} />
 
-      <main className="mx-auto max-w-3xl px-4 py-8">
-        <h1 className="text-2xl font-bold text-slate-900">
+      <main className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
+        <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.05em] text-[#8d8d8d]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#b15f2c]" />
+          <span>7-Step AI Pipeline</span>
+        </div>
+        <h1 className="mt-1 text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
           Analyze Electricity Bill
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-[#8d8d8d]">
           Upload a bill photo, paste bill text, or enter your mid-month meter
           readings to project your tariff slab and get a personalized saving
           plan.
@@ -177,7 +186,7 @@ export default function AnalyzeBillPage() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="mt-6 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            className="mt-6 space-y-6 rounded-[2rem] border border-[#e6e5e2] bg-white p-6 shadow-sm sm:p-8"
           >
             <ErrorBanner message={error} />
 
@@ -186,13 +195,13 @@ export default function AnalyzeBillPage() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="meter"
-                  className="block text-sm font-medium text-slate-700"
+                  className="block text-xs font-medium uppercase tracking-[0.025em] text-[#111111]/60"
                 >
                   Select Meter / Household
                 </label>
                 <Link
                   href="/meters"
-                  className="text-xs font-semibold text-emerald-700 hover:underline"
+                  className="text-xs font-semibold text-[#b15f2c] hover:underline"
                 >
                   Manage meters
                 </Link>
@@ -201,25 +210,26 @@ export default function AnalyzeBillPage() {
                 id="meter"
                 value={meterId}
                 onChange={(e) => setMeterId(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+                className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3.5 py-3 text-sm outline-none transition focus:border-[#111111]/35 focus:bg-white"
               >
                 {meters.map((m) => (
                   <option key={m._id} value={m._id}>
-                    {m.label} ({m.meterType} · {normalizeProvider(m.provider)})
+                    {m.label} ({m.meterType} &middot;{" "}
+                    {normalizeProvider(m.provider)})
                   </option>
                 ))}
               </select>
             </div>
 
             {/* 3 Input Mode Tabs */}
-            <div className="grid grid-cols-1 gap-1.5 rounded-xl bg-slate-100 p-1 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-1.5 rounded-[1rem] bg-[#f1f0ee] p-1.5 sm:grid-cols-3">
               <button
                 type="button"
                 onClick={() => setInputMode("image")}
-                className={`flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
+                className={`flex items-center justify-center gap-2 rounded-[0.75rem] py-2.5 text-sm font-medium transition ${
                   inputMode === "image"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#0a0a0a] text-white shadow-sm"
+                    : "text-[#111111]/65 hover:text-[#111111]"
                 }`}
               >
                 <Camera className="h-4 w-4" />
@@ -228,10 +238,10 @@ export default function AnalyzeBillPage() {
               <button
                 type="button"
                 onClick={() => setInputMode("text")}
-                className={`flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
+                className={`flex items-center justify-center gap-2 rounded-[0.75rem] py-2.5 text-sm font-medium transition ${
                   inputMode === "text"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#0a0a0a] text-white shadow-sm"
+                    : "text-[#111111]/65 hover:text-[#111111]"
                 }`}
               >
                 <FileText className="h-4 w-4" />
@@ -240,10 +250,10 @@ export default function AnalyzeBillPage() {
               <button
                 type="button"
                 onClick={() => setInputMode("meter_reading")}
-                className={`flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
+                className={`flex items-center justify-center gap-2 rounded-[0.75rem] py-2.5 text-sm font-medium transition ${
                   inputMode === "meter_reading"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#0a0a0a] text-white shadow-sm"
+                    : "text-[#111111]/65 hover:text-[#111111]"
                 }`}
               >
                 <Gauge className="h-4 w-4" />
@@ -253,22 +263,22 @@ export default function AnalyzeBillPage() {
 
             {inputMode === "image" ? (
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-[#111111]">
                   Upload Bill Photo (JPG, PNG, or WebP)
                 </label>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={handleFileChange}
-                  className="mt-2 block w-full text-sm text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-emerald-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-emerald-700 hover:file:bg-emerald-100"
+                  className="mt-2 block w-full text-sm text-[#8d8d8d] file:mr-4 file:rounded-full file:border-0 file:bg-[#0a0a0a] file:px-5 file:py-2.5 file:text-xs file:font-medium file:text-white hover:file:bg-[#111111]/85"
                 />
-                <p className="mt-1.5 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-[#8d8d8d]">
                   Images are automatically compressed in your browser before
                   upload.
                 </p>
 
                 {imageDataUrl && (
-                  <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
+                  <div className="mt-4 overflow-hidden rounded-[1.25rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 p-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imageDataUrl}
@@ -283,7 +293,7 @@ export default function AnalyzeBillPage() {
                 <div>
                   <label
                     htmlFor="rawText"
-                    className="block text-sm font-medium text-slate-700"
+                    className="block text-sm font-medium text-[#111111]"
                   >
                     Paste Bill SMS or Summary Text (optional if entering units
                     below)
@@ -294,13 +304,13 @@ export default function AnalyzeBillPage() {
                     value={rawText}
                     onChange={(e) => setRawText(e.target.value)}
                     placeholder="e.g., LESCO Bill Aug 2026: Units Consumed 218 kWh, Total Payable Rs 11,450, Due Date 25 Aug."
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+                    className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3.5 py-2.5 text-sm outline-none transition focus:border-[#111111]/35 focus:bg-white"
                   />
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="block text-xs font-medium text-slate-600">
+                    <label className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]">
                       Units Consumed (kWh)
                     </label>
                     <input
@@ -309,11 +319,11 @@ export default function AnalyzeBillPage() {
                       value={manualUnits}
                       onChange={(e) => setManualUnits(e.target.value)}
                       placeholder="e.g. 218"
-                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-600">
+                    <label className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]">
                       Total Amount (PKR)
                     </label>
                     <input
@@ -322,11 +332,11 @@ export default function AnalyzeBillPage() {
                       value={manualAmount}
                       onChange={(e) => setManualAmount(e.target.value)}
                       placeholder="e.g. 11450"
-                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-600">
+                    <label className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]">
                       Billing Month
                     </label>
                     <input
@@ -334,14 +344,14 @@ export default function AnalyzeBillPage() {
                       value={billingMonth}
                       onChange={(e) => setBillingMonth(e.target.value)}
                       placeholder="e.g. 2026-08"
-                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
                     />
                   </div>
                 </div>
               </div>
             ) : (
               <div className="space-y-4">
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-[#8d8d8d]">
                   Check your physical meter mid-month to project your 30-day
                   consumption and spot a tariff slab jump before the bill
                   arrives.
@@ -351,7 +361,7 @@ export default function AnalyzeBillPage() {
                   <div>
                     <label
                       htmlFor="previousReading"
-                      className="block text-xs font-medium text-slate-600"
+                      className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]"
                     >
                       Previous Reading (kWh)
                     </label>
@@ -363,13 +373,13 @@ export default function AnalyzeBillPage() {
                       value={previousReading}
                       onChange={(e) => setPreviousReading(e.target.value)}
                       placeholder="e.g. 1000"
-                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="currentReading"
-                      className="block text-xs font-medium text-slate-600"
+                      className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]"
                     >
                       Current Reading (kWh)
                     </label>
@@ -380,14 +390,14 @@ export default function AnalyzeBillPage() {
                       step="0.1"
                       value={currentReading}
                       onChange={(e) => setCurrentReading(e.target.value)}
-                      placeholder="e.g. 1105"
-                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                      placeholder="e.g. 1120"
+                      className="mt-1 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="daysElapsed"
-                      className="block text-xs font-medium text-slate-600"
+                      className="block text-xs font-medium uppercase tracking-[0.025em] text-[#8d8d8d]"
                     >
                       Days Elapsed in Cycle
                     </label>
@@ -399,35 +409,35 @@ export default function AnalyzeBillPage() {
                       value={daysElapsed}
                       onChange={(e) => setDaysElapsed(e.target.value)}
                       placeholder="15"
-                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-3 py-2.5 text-sm outline-none focus:bg-white"
                     />
                   </div>
                 </div>
 
                 {midMonthPreview && (
-                  <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+                  <div className="space-y-3 rounded-[1.25rem] border border-[#fae5d3] bg-[#fdf4ee]/70 p-4">
                     <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
                       <div>
-                        <p className="text-slate-500">Used So Far</p>
-                        <p className="text-sm font-bold text-slate-900">
+                        <p className="text-[#8d8d8d]">Used So Far</p>
+                        <p className="text-sm font-bold text-[#111111]">
                           {midMonthPreview.projection.unitsUsedSoFar} kWh
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-500">Daily Average</p>
-                        <p className="text-sm font-bold text-slate-900">
+                        <p className="text-[#8d8d8d]">Daily Average</p>
+                        <p className="text-sm font-bold text-[#111111]">
                           {midMonthPreview.projection.dailyAverage} kWh/day
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-500">30-Day Projection</p>
-                        <p className="text-sm font-bold text-emerald-700">
+                        <p className="text-[#8d8d8d]">30-Day Projection</p>
+                        <p className="text-sm font-bold text-[#b15f2c]">
                           {midMonthPreview.projection.projectedMonthlyUnits} kWh
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-500">Est. Bill</p>
-                        <p className="text-sm font-bold text-slate-900">
+                        <p className="text-[#8d8d8d]">Est. Bill</p>
+                        <p className="text-sm font-bold text-[#111111]">
                           Rs{" "}
                           {midMonthPreview.slabInfo.estimatedMonthlyBill.toLocaleString()}
                         </p>
@@ -448,16 +458,16 @@ export default function AnalyzeBillPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0a0a0a] px-6 py-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#111111]/85 disabled:opacity-60"
             >
               {submitting ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin text-[#cf8047]" />
                   Running AI extraction &amp; slab analysis...
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4 text-[#cf8047]" />
                   {inputMode === "meter_reading"
                     ? "Get Mid-Month AI Saving Plan"
                     : "Analyze Bill & Get Saving Plan"}

@@ -38,13 +38,19 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="mx-auto max-w-md px-4 py-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-bold text-slate-900">Welcome back</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Log in to view your electricity bills and slab alerts.
+      <main className="mx-auto max-w-md px-5 py-14">
+        <div className="rounded-[2rem] border border-[#e6e5e2] bg-white p-6 shadow-sm sm:p-8">
+          <div className="mb-2 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.05em] text-[#8d8d8d]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#b15f2c]" />
+            <span>Account Access</span>
+          </div>
+          <h1 className="text-2xl font-semibold tracking-[-0.01em] text-[#111111]">
+            Welcome back
+          </h1>
+          <p className="mt-1 text-sm text-[#8d8d8d]">
+            Log in to view your electricity bills and tariff slab alerts.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -53,7 +59,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-xs font-medium uppercase tracking-[0.025em] text-[#111111]/55"
               >
                 Email address
               </label>
@@ -64,14 +70,14 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+                className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-4 py-3 text-sm outline-none transition focus:border-[#111111]/35 focus:bg-white"
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-xs font-medium uppercase tracking-[0.025em] text-[#111111]/55"
               >
                 Password
               </label>
@@ -82,24 +88,24 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+                className="mt-1.5 w-full rounded-[0.875rem] border border-[#e6e5e2] bg-[#f1f0ee]/50 px-4 py-3 text-sm outline-none transition focus:border-[#111111]/35 focus:bg-white"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="w-full rounded-full bg-[#0a0a0a] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#111111]/85 disabled:opacity-60"
             >
               {loading ? "Signing in..." : "Log in"}
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-slate-600">
+          <p className="mt-6 text-center text-sm text-[#8d8d8d]">
             Don&apos;t have an account?{" "}
             <Link
               href="/register"
-              className="font-semibold text-emerald-700 hover:underline"
+              className="font-medium text-[#b15f2c] hover:underline"
             >
               Create one
             </Link>

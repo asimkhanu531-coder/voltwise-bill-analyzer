@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Zap,
   LayoutDashboard,
   ScanLine,
   History,
@@ -14,6 +13,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { LogoMark } from "@/components/lumora/Icons";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -41,31 +41,30 @@ export default function Navbar({ userName }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <header className="sticky top-0 z-30 border-b border-[#e6e5e2] bg-white/90 backdrop-blur-md">
+      <div className="shell flex items-center justify-between px-5 py-3.5 sm:px-8">
         <Link
-          href={userName ? "/dashboard" : "/"}
-          className="flex items-center gap-2 font-bold text-slate-900"
+          href="/"
+          className="flex items-center gap-2 text-lg font-semibold tracking-[-0.01em] text-[#111111] transition-transform duration-200 hover:scale-[1.03]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-            <Zap className="h-4 w-4" />
-          </span>
-          <span className="text-lg tracking-tight">VoltWise</span>
+          <LogoMark className="h-5 w-5 text-[#b15f2c]" />
+          <span>VoltWise</span>
         </Link>
 
         {userName ? (
           <>
             <nav className="hidden items-center gap-1 md:flex">
               {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-                const active = pathname === href || pathname.startsWith(href + "/");
+                const active =
+                  pathname === href || pathname.startsWith(href + "/");
                 return (
                   <Link
                     key={href}
                     href={href}
-                    className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${
                       active
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                        ? "bg-[#0a0a0a] text-white"
+                        : "text-[#111111]/65 hover:bg-[#f1f0ee] hover:text-[#111111]"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -76,13 +75,13 @@ export default function Navbar({ userName }) {
             </nav>
 
             <div className="hidden items-center gap-3 md:flex">
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-[#8d8d8d]">
                 {userName}
               </span>
               <button
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-full border border-[#e6e5e2] bg-white px-3.5 py-1.5 text-sm font-medium text-[#111111] transition hover:bg-[#f1f0ee] disabled:opacity-50"
               >
                 <LogOut className="h-4 w-4" />
                 {loggingOut ? "Exiting..." : "Logout"}
@@ -92,7 +91,7 @@ export default function Navbar({ userName }) {
             <button
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+              className="rounded-[0.875rem] border border-[#e6e5e2] p-2 text-[#111111] hover:bg-[#f1f0ee] md:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -101,13 +100,13 @@ export default function Navbar({ userName }) {
           <div className="flex items-center gap-2">
             <Link
               href="/login"
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-full px-4 py-2 text-sm font-medium text-[#111111]/75 hover:bg-[#f1f0ee] hover:text-[#111111]"
             >
               Log in
             </Link>
             <Link
               href="/register"
-              className="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="rounded-full bg-[#0a0a0a] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#111111]/85"
             >
               Get Started
             </Link>
@@ -116,19 +115,20 @@ export default function Navbar({ userName }) {
       </div>
 
       {userName && open && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+        <div className="border-t border-[#e6e5e2] bg-white px-5 py-3 md:hidden">
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-              const active = pathname === href || pathname.startsWith(href + "/");
+              const active =
+                pathname === href || pathname.startsWith(href + "/");
               return (
                 <Link
                   key={href}
                   href={href}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
+                  className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium ${
                     active
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-slate-700 hover:bg-slate-100"
+                      ? "bg-[#0a0a0a] text-white"
+                      : "text-[#111111]/75 hover:bg-[#f1f0ee]"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -139,7 +139,7 @@ export default function Navbar({ userName }) {
             <button
               onClick={handleLogout}
               disabled={loggingOut}
-              className="mt-2 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2.5 text-left text-sm font-medium text-rose-600 hover:bg-rose-50"
+              className="mt-2 flex items-center gap-2 rounded-full border border-[#e6e5e2] px-4 py-2.5 text-left text-sm font-medium text-[#b15f2c] hover:bg-[#f1f0ee]"
             >
               <LogOut className="h-4 w-4" />
               {loggingOut ? "Logging out..." : `Logout (${userName})`}

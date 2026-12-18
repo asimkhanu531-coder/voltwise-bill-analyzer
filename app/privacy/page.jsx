@@ -10,22 +10,26 @@ export default async function PrivacyPage() {
   const user = await getCurrentUser();
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <Navbar userName={user?.name} />
 
-      <main className="mx-auto max-w-3xl px-4 py-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-bold text-slate-900">
+      <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
+        <div className="rounded-[2rem] border border-[#e6e5e2] bg-white p-6 shadow-sm sm:p-8">
+          <div className="mb-2 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.05em] text-[#8d8d8d]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#b15f2c]" />
+            <span>Data Governance</span>
+          </div>
+          <h1 className="text-2xl font-semibold tracking-[-0.01em] text-[#111111] sm:text-3xl">
             Privacy &amp; Data Usage
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-[#8d8d8d]">
             VoltWise is designed to minimize data collection while providing
             accurate electricity bill and tariff slab analysis.
           </p>
 
-          <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700">
+          <div className="mt-6 space-y-5 text-sm leading-relaxed text-[#111111]/80">
             <section>
-              <h2 className="font-semibold text-slate-900">
+              <h2 className="font-semibold text-[#111111]">
                 1. What data we store
               </h2>
               <p className="mt-1">
@@ -37,7 +41,7 @@ export default async function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-slate-900">
+              <h2 className="font-semibold text-[#111111]">
                 2. How AI processing works
               </h2>
               <p className="mt-1">
@@ -50,7 +54,7 @@ export default async function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-slate-900">
+              <h2 className="font-semibold text-[#111111]">
                 3. Account security &amp; access control
               </h2>
               <p className="mt-1">
@@ -61,7 +65,7 @@ export default async function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-slate-900">
+              <h2 className="font-semibold text-[#111111]">
                 4. Managing or deleting your data
               </h2>
               <p className="mt-1">
@@ -70,7 +74,7 @@ export default async function PrivacyPage() {
                 the{" "}
                 <Link
                   href="/meters"
-                  className="font-semibold text-emerald-700 hover:underline"
+                  className="font-semibold text-[#b15f2c] hover:underline"
                 >
                   Meters
                 </Link>{" "}

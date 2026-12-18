@@ -32,3 +32,8 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# local media/build tools & deliverables
+.venv-tools/
+scratch-video/
+submission-drive-folder/

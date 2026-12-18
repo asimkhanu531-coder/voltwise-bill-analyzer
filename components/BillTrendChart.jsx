@@ -22,28 +22,29 @@ export default function BillTrendChart({ data }) {
           data={data}
           margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
         >
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#e6e5e2" />
           <XAxis
             dataKey="month"
-            tick={{ fontSize: 12, fill: "#475569" }}
-            axisLine={{ stroke: "#cbd5e1" }}
+            tick={{ fontSize: 12, fill: "#8d8d8d" }}
+            axisLine={{ stroke: "#e6e5e2" }}
           />
           <YAxis
             yAxisId="left"
-            tick={{ fontSize: 12, fill: "#475569" }}
-            axisLine={{ stroke: "#cbd5e1" }}
+            tick={{ fontSize: 12, fill: "#8d8d8d" }}
+            axisLine={{ stroke: "#e6e5e2" }}
           />
           <YAxis
             yAxisId="right"
             orientation="right"
-            tick={{ fontSize: 12, fill: "#475569" }}
-            axisLine={{ stroke: "#cbd5e1" }}
+            tick={{ fontSize: 12, fill: "#8d8d8d" }}
+            axisLine={{ stroke: "#e6e5e2" }}
           />
           <Tooltip
             contentStyle={{
-              borderRadius: "12px",
-              border: "1px solid #e2e8f0",
+              borderRadius: "14px",
+              border: "1px solid #e6e5e2",
               fontSize: "12px",
+              backgroundColor: "#ffffff",
             }}
           />
           <Legend wrapperStyle={{ fontSize: "12px" }} />
@@ -51,7 +52,7 @@ export default function BillTrendChart({ data }) {
             yAxisId="left"
             dataKey="units"
             name="Units (kWh)"
-            fill="#10b981"
+            fill="#b15f2c"
             radius={[6, 6, 0, 0]}
           />
           <Line
@@ -59,9 +60,9 @@ export default function BillTrendChart({ data }) {
             type="monotone"
             dataKey="amount"
             name="Bill (PKR)"
-            stroke="#0f172a"
+            stroke="#0a0a0a"
             strokeWidth={2}
-            dot={{ r: 3 }}
+            dot={{ r: 3, fill: "#0a0a0a" }}
           />
         </ComposedChart>
       </ResponsiveContainer>
