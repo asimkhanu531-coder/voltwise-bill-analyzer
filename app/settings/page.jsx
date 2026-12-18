@@ -80,7 +80,7 @@ export default function SettingsPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <Navbar userName={user?.name} />
+      <Navbar userName={user?.name} userRole={user?.role} />
 
       <main className="mx-auto max-w-2xl px-5 py-10 sm:px-8">
         <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.05em] text-[#8d8d8d]">

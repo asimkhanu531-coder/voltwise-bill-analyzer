@@ -8,6 +8,8 @@ import bcrypt from "bcryptjs";
 
 const DEMO_EMAIL = "demo@voltwise.app";
 const DEMO_PASS = "DemoPass123!";
+const ADMIN_EMAIL = "admin@voltwise.app";
+const ADMIN_PASS = "AdminPass123!";
 
 const UserSchema = new mongoose.Schema(
   {
@@ -20,6 +22,7 @@ const UserSchema = new mongoose.Schema(
       trim: true,
     },
     passwordHash: { type: String, required: true },
+    role: { type: String, enum: ["user", "admin"], default: "user" },
     preferredLanguage: {
       type: String,
       enum: ["en", "ur"],
@@ -202,6 +205,22 @@ async function run() {
 
   await mongoose.connect(uri);
   console.log("Connected to MongoDB.");
+
+  let adminUser = await User.findOne({ email: ADMIN_EMAIL });
+  if (!adminUser) {
+    const adminHash = await bcrypt.hash(ADMIN_PASS, 10);
+    adminUser = await User.create({
+      name: "VoltWise Admin",
+      email: ADMIN_EMAIL,
+      passwordHash: adminHash,
+      role: "admin",
+      preferredLanguage: "en",
+      monthlyUnitTarget: 300,
+    });
+    console.log("Created admin user:", ADMIN_EMAIL);
+  } else {
+    console.log("Admin user already exists:", ADMIN_EMAIL);
+  }
 
   let user = await User.findOne({ email: DEMO_EMAIL });
   if (!user) {

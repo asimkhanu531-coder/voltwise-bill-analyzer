@@ -1257,26 +1257,40 @@ export default function LumoraLanding({ user }) {
               </p>
             </div>
 
-            <div className="rounded-[1.25rem] border border-[#e6e5e2] bg-[#f1f0ee]/60 p-4 text-sm">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <div className="text-xs uppercase tracking-[0.025em] text-[#111111]/45">
-                    Demo Credentials
+            <div className="space-y-3">
+              <div className="rounded-[1.25rem] border border-[#e6e5e2] bg-[#f1f0ee]/60 p-4 text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-xs uppercase tracking-[0.025em] text-[#111111]/45">
+                      Standard User Credentials
+                    </div>
+                    <div className="mt-1 font-medium text-[#111111]">
+                      demo@voltwise.app
+                    </div>
+                    <div className="text-xs text-[#111111]/70">
+                      Password: <code>DemoPass123!</code>
+                    </div>
                   </div>
-                  <div className="mt-1 font-medium text-[#111111]">
-                    demo@voltwise.app
-                  </div>
-                  <div className="text-xs text-[#111111]/70">
-                    Password: <code>DemoPass123!</code>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={copyDemoCreds}
+                    className="rounded-full bg-[#0a0a0a] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#111111]/85"
+                  >
+                    {copiedDemo ? "Copied!" : "Copy"}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={copyDemoCreds}
-                  className="rounded-full bg-[#0a0a0a] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#111111]/85"
-                >
-                  {copiedDemo ? "Copied!" : "Copy"}
-                </button>
+              </div>
+
+              <div className="rounded-[1.25rem] border border-[#0a0a0a] bg-[#0a0a0a] p-4 text-sm text-white">
+                <div className="text-xs uppercase tracking-[0.025em] text-[#cf8047]">
+                  Admin Portal Credentials (/admin)
+                </div>
+                <div className="mt-1 font-medium text-white">
+                  admin@voltwise.app
+                </div>
+                <div className="text-xs text-white/75">
+                  Password: <code>AdminPass123!</code>
+                </div>
               </div>
             </div>
 

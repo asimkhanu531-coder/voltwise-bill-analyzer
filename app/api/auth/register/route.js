@@ -52,6 +52,7 @@ export async function POST(req) {
       name: parsed.data.name,
       email: parsed.data.email,
       passwordHash,
+      role: "user",
     });
 
     // Create a default meter so new users can analyze a bill right away
@@ -59,7 +60,7 @@ export async function POST(req) {
       userId: user._id,
       label: "Home Main Meter",
       meterType: "residential",
-      provider: "LESCO / WAPDA",
+      provider: "LESCO",
       sanctionedLoadKw: 2,
       appliances: user.appliances,
     });
@@ -68,6 +69,7 @@ export async function POST(req) {
       id: user._id.toString(),
       email: user.email,
       name: user.name,
+      role: user.role,
     });
 
     const res = NextResponse.json(
@@ -76,6 +78,7 @@ export async function POST(req) {
           id: user._id.toString(),
           name: user.name,
           email: user.email,
+          role: user.role,
           preferredLanguage: user.preferredLanguage,
         },
       },

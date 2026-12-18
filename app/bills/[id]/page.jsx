@@ -128,7 +128,7 @@ export default function BillDetailPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <Navbar userName={user?.name} />
+      <Navbar userName={user?.name} userRole={user?.role} />
 
       <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8">
         <div className="mb-4 flex items-center justify-between">

@@ -9,6 +9,7 @@ import {
   History,
   Gauge,
   Settings,
+  Shield,
   LogOut,
   Menu,
   X,
@@ -23,11 +24,16 @@ const NAV_ITEMS = [
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
-export default function Navbar({ userName }) {
+export default function Navbar({ userName, userRole }) {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+
+  const navItems =
+    userRole === "admin"
+      ? [...NAV_ITEMS, { href: "/admin", label: "Admin", icon: Shield }]
+      : NAV_ITEMS;
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -54,7 +60,7 @@ export default function Navbar({ userName }) {
         {userName ? (
           <>
             <nav className="hidden items-center gap-1 md:flex">
-              {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+              {navItems.map(({ href, label, icon: Icon }) => {
                 const active =
                   pathname === href || pathname.startsWith(href + "/");
                 return (
@@ -117,7 +123,7 @@ export default function Navbar({ userName }) {
       {userName && open && (
         <div className="border-t border-[#e6e5e2] bg-white px-5 py-3 md:hidden">
           <div className="flex flex-col gap-1">
-            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            {navItems.map(({ href, label, icon: Icon }) => {
               const active =
                 pathname === href || pathname.startsWith(href + "/");
               return (

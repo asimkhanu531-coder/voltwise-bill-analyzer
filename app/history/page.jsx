@@ -88,7 +88,7 @@ export default function HistoryPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <Navbar userName={user?.name} />
+      <Navbar userName={user?.name} userRole={user?.role} />
 
       <main className="shell px-5 py-10 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
